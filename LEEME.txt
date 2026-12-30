@@ -1,0 +1,24 @@
+DISEÑO Y DESARROLLO DE UN VEHÍCULO TERRESTRE NO TRIPULADO (UGV)
+DE BAJO COSTE CON TECNOLOGÍAS DE INTELIGENCIA ARTIFICIAL OPEN SOURCE
+
+Rafael Coronel Varo
+Grado en Ingeniería Mecánica
+Universidad de Cádiz
+
+IMPORTANTE: La entrega se realizó eliminando parte de los archivos de los datasets. 
+Todos los archivos que pertenecían a la entrega completa de este TFG (incluidos los datasets) se encuentran 
+en el repositorio de GitHub con enlace: "https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV "
+
+
+
+Junto a la memoria, los planos, el presupuesto y el vídeo de demostración se incluyen dos carpetas.
+
+Software_UGV - Rafael Coronel Varo
+Contiene el programa de control del vehículo. El archivo Requisitos_UGV.txt explica cómo preparar la Raspberry Pi 5 y ejecutar el programa.
+
+Entrenamiento_IA_UGV - Rafael Coronel Varo
+Contiene las imágenes, los programas de entrenamiento, los modelos y los resultados de los ensayos. El archivo LEEME.txt de esta carpeta indica
+dónde consultar los resultados del apartado 3.6.3 de la memoria.
+
+El UGV utiliza el modelo de segmentación con poda fuerte. Para ejecutarlo, conserve los nombres de ambas carpetas y
+manténgalas en el mismo directorio. En Windows se recomienda extraer el ZIP en una ruta corta, por ejemplo C:\TFG.
