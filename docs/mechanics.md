@@ -21,6 +21,8 @@ These are reference dimensions from the drawings. The recorded hardware cost of 
 
 *The working prototype at 01:51.7 in the [full recording](https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4). The frame is cropped and brightened. The front is on the right.*
 
+[Compare the CAD model with the assembled vehicle and inspect the two decks](figures.md#montaje).
+
 ## Three mechanical details to check
 
 **Chassis.** Four geared motors attach to the lower deck. Spacers separate it from the electronics above. The upper and lower plate drawings each use two sheets. Match the plate outline on the first sheet to the hole coordinates on the second.

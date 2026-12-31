@@ -9,6 +9,8 @@
 3. [Segmentation with STOP](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/03_Segmentacion_con_STOP) uses 03-06 v4. STOP becomes class 2 and straight moves to 3. It includes the four-class PyTorch checkpoint, training log and an unpruned NCNN export.
 4. [Structured pruning](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada) starts each variant from that checkpoint. The [strong export](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) is selected by the driving program when there is no local override. Its class order is left, right, STOP and straight. Runtime control uses bounding boxes by default.
 
+[Mask precision–recall curve and normalised confusion matrix](figures.md#visión) for the four-class model before pruning.
+
 ### What is actually present?
 
 Counts use files under each split’s `images` and `labels` directories. A pair shares the same stem within the split. Empty means the text file has no non-whitespace content. Missing counts include both unmatched images and unmatched labels. Repeated images across versions count in each version.

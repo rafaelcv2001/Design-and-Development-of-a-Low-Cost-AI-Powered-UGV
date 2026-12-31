@@ -24,6 +24,8 @@ flowchart TD
     B --> M["Right M1 M2 · Left M3 M4"]
 ```
 
+[State transitions and obstacle recovery](figures.md#estados) · [Manual drive and motor gains](figures.md#mando)
+
 ### One right turn, step by step
 
 1. [Mode selection](../Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L704-L779). The robot boots in manual. Hold RB and tap X. The change stops the wheels and waits one second. If RB remains held and the controller is connected, automatic mode starts with forward demand 0.5. It can move before seeing any sign.

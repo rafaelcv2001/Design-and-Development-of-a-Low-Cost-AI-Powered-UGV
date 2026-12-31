@@ -41,6 +41,10 @@ The three pretrained checkpoint files identify Ultralytics 8.3.222 in their stor
 
 La [licencia del software](../LICENSE.md) cubre el programa de control, los scripts y las configuraciones que forman parte de la aplicación. Los datos, las bibliotecas y los modelos conservan sus propios avisos. Los conjuntos 03-06 v2 y v4 incluyen su aviso MIT. El conjunto de detección conserva la atribución CC BY 4.0. El autor ha confirmado el permiso de difusión del material audiovisual, incluidas las versiones editadas. Este permiso no concede una licencia general de reutilización de las grabaciones, los planos ni las mediciones.
 
+### Figures from the final-year project
+
+The [illustrated guide](figures.md) credits Rafael Coronel Varo and retains the original figure numbers. Figures 22, 26, 28, 30, 34, 35, 36, 43 and 44 are individual project illustrations. Figures 56 and 57 link to the original validation outputs in the training directory. The software licence does not extend to independent academic illustrations.
+
 ### Publication notes
 
 - The Python sources, dataset images and labels, training plots, CSV measurements, licences and NCNN `.bin` and `.param` files retain their source bytes.

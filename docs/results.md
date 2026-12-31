@@ -19,6 +19,8 @@ All twenty turns fell short. Left turns averaged 9.19° less rotation and varied
 
 ## Ultrasonic measurements
 
+[Compare the front and side readings at 20 cm](figures.md#ultrasonidos). The plots use different vertical scales.
+
 The [ultrasonic workbook](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/06_Resultados_experimentales/Resultado%20Mediciones%20Ultrasonidos.xlsx) contains six time series at nominal distances of 10, 15 and 20 cm. On Sheet1, D/J/P contain 74 samples each at 90° (rows 7–80). BF/BN/BV start the three blocks at 45°, each with 75 time rows (7–81). The latter contain multiple readings per row. The 447 time rows are not 447 independent vehicle stops.
 
 At a nominal 20 cm the workbook reports 19.41 cm for the front setup and 42.83 cm for the 45° setup (row 83). Do not extrapolate the frontal response to angled targets. A missed echo is possible. The [controller](../Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L67-L74) uses a shorter lateral threshold. These measurements do not establish an optimum threshold or a stopping distance.

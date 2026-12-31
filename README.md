@@ -34,7 +34,7 @@ At [03:11 in the recording](docs/demo.md), the robot pauses in front of a right 
 
 ## Project files
 
-[Hardware and setup](docs/setup.md) · [Specifications](docs/Pliego_de_Condiciones.pdf) · [Budget](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) · [Training](docs/training.md) · [NCNN model](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) · [Licences](docs/credits.md)
+[Illustrated guide (ES)](docs/figures.md) · [Hardware and setup](docs/setup.md) · [Specifications](docs/Pliego_de_Condiciones.pdf) · [Budget](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) · [Training](docs/training.md) · [NCNN model](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) · [Licences](docs/credits.md)
 
 Read the [manual override instructions](docs/architecture.md) before powering the motors. Releasing RB can leave the last command active for up to 1.5 s.
 

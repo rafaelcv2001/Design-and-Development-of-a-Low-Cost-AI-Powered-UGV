@@ -2,6 +2,8 @@
 
 [Portada en español](../README.es.md) · [Planos](../Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf) · [Pliego](Pliego_de_Condiciones.pdf) · [Presupuesto](../Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) · [Vídeo completo en español](https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4)
 
+[**Guía visual del UGV**](figures.md) · [Montaje](figures.md#montaje) · [Máquina de estados](figures.md#estados) · [Control manual](figures.md#mando) · [Ensayos a 20 cm](figures.md#ultrasonidos) · [Validación de YOLO](figures.md#visión)
+
 Los números de plano corresponden al cajetín. Las páginas se cuentan desde la primera hoja del PDF. Las celdas remiten a los libros originales de ensayos. Los enlaces al programa abren directamente el bloque correspondiente.
 
 ## 1. Diseño y montaje

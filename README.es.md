@@ -36,7 +36,7 @@ En el [minuto 03:11 de la grabación](docs/demo.md), el UGV se detiene frente a 
 
 ## Documentación
 
-[Montaje y arranque](docs/setup.md) · [Pliego](docs/Pliego_de_Condiciones.pdf) · [Presupuesto](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) · [Entrenamiento](docs/training.md) · [Modelo NCNN](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) · [Licencias](docs/credits.md)
+[Guía visual del UGV](docs/figures.md) · [Montaje y arranque](docs/setup.md) · [Pliego](docs/Pliego_de_Condiciones.pdf) · [Presupuesto](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) · [Entrenamiento](docs/training.md) · [Modelo NCNN](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) · [Licencias](docs/credits.md)
 
 Antes de alimentar los motores, consulta la [vuelta a manual](docs/architecture.md). Al soltar RB puede mantenerse la última orden durante 1,5 s.
 
