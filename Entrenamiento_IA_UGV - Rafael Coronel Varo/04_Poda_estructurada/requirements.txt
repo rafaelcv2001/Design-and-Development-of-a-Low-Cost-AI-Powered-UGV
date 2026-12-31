@@ -1,0 +1,5 @@
+ultralytics==8.4.59
+torch
+torchvision
+ncnn==1.0.20261020
+torch-pruning==1.6.1

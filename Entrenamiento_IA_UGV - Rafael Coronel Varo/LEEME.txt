@@ -1,0 +1,80 @@
+ENTRENAMIENTO DE LOS MODELOS DE VISIÓN ARTIFICIAL
+Rafael Coronel Varo
+
+Las carpetas 01 a 04 siguen el orden del apartado 3.6.3 de la memoria.
+Para ejecutar el UGV basta con el modelo ya entrenado de la carpeta 04 y el programa de control con sus dependencias.
+
+
+
+01_Deteccion_YOLO26n
+En runs/detect/ugv_detector se conservan los pesos, la configuración y los resultados del primer entrenamiento de 79 épocas. La curva de
+precisión y recall de esta ejecución muestra un mAP@0,5 de 0,834.
+El valor de 0,913 de la ilustración 47 corresponde al reajuste posterior, documentado en la subcarpeta Reajuste.
+
+
+02_Segmentacion_YOLO26n-seg
+Entrenamiento para reconocer las señales de giro a la izquierda, giro a la derecha y avance con la versión 2 del conjunto 03-06.
+
+
+03_Segmentacion_con_STOP
+Entrenamiento con las cuatro clases y exportación del modelo a NCNN.
+En las carpetas 02 y 03, las curvas y las matrices de confusión de las ilustraciones 51, 52 y 54–57 se encuentran en runs/segment/ugv_seg/v1.
+
+
+04_Poda_estructurada
+Las tres variantes parten de los pesos de la carpeta 03. Los informes de resultados_poda recogen las métricas de validación en PyTorch y
+los tamaños de los modelos NCNN de la tabla 2. El UGV utiliza la variante fuerte.
+
+El error registrado en los informes se produjo al medir la velocidad en el ordenador, una vez terminadas la validación y la exportación.
+El programa no reconoció la carpeta modelo_original_ncnn. Queda pendiente comparar los FPS de las variantes en la Raspberry Pi.
+
+
+05_Datasets
+Incluye las imágenes, las anotaciones y la configuración de cada conjunto. La versión 2 de 03-06 contiene 577 imágenes. 
+De las 93 incorporadas en la versión 4, 89 tienen una señal de STOP anotada y cuatro conservan el archivo de etiquetas vacío. En total, la versión 4 contiene 670 imágenes.
+
+
+06_Resultados_experimentales
+Mediciones GIRO.xlsx recoge los ensayos de la tabla 20 del anexo 3. Resultado Mediciones Ultrasonidos.xlsx corresponde a las tablas 14–19.
+
+
+
+
+CÓMO REPETIR LOS ENTRENAMIENTOS
+
+En el ordenador de entrenamiento, prepare un entorno Python con PyTorch y Torchvision compatibles con el equipo. Desde la carpeta que contiene este documento, ejecute:
+
+  python -m pip install -r 04_Poda_estructurada/requirements.txt
+
+Desde 01, 02 o 03, ejecute python entrenar.py. Los resultados se guardan en nuevas_ejecuciones. El lanzador de 01 se reconstruyó a partir de 
+los parámetros de args.yaml.
+
+Desde 03, python exportar_ncnn.py exporta una copia de los pesos originales de cuatro clases a una carpeta nueva. Desde 04, cada una de las siguientes
+órdenes inicia una poda independiente y guarda los resultados por fecha y hora.
+
+  python probar_poda.py --variant ligera
+  python probar_poda.py --variant media
+  python probar_poda.py --variant fuerte
+
+
+
+
+
+PROCEDENCIA Y LICENCIAS
+
+Fuente pública utilizada para detección traffic-sign-detection-g03cq v3, de trafficsigndetection, Roboflow Universe.
+https://universe.roboflow.com/trafficsigndetection-zqcgo/traffic-sign-detection-g03cq/dataset/3
+
+Licencia CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Se combinaron estas imágenes con fotografías del proyecto. Se ajustó el tamaño a 640 × 640 y se aplicaron variaciones de brillo y exposición
+al subconjunto de entrenamiento de BasicDrivingDataSet__RafaCV v1.
+
+Las fotografías de 03-06 v2 y v4 son del proyecto. Sus exportaciones indican licencia MIT. Los enlaces de cada versión figuran en data.yaml.
+
+La carpeta Procedencia_traffic-sign-detection-g03cq_v3 contiene los metadatos de la fuente pública ya integrada en el conjunto de detección.
+
+En esta edición del 30/12/2026 se adaptaron las rutas de los scripts y de los YAML de datos. El script de poda lee directamente la exportación
+best-seg_ncnn_model de 03 y guarda la validación antes de medir tiempos. Se mantienen los resultados experimentales y los parámetros de entrenamiento.
+Las fechas y la licencia AGPL-3.0 de las exportaciones NCNN figuran en los metadata.yaml. Las licencias de software se incluyen en Licencias.
+Las rutas privadas se han anonimizado en las copias publicadas. Los scripts utilizan rutas relativas a su ubicación.

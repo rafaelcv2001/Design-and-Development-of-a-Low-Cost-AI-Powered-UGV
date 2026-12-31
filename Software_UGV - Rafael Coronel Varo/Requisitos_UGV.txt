@@ -1,0 +1,107 @@
+﻿CONDUCCIÓN AUTÓNOMA DEL UGV
+Requisitos y puesta en marcha
+Rafael Coronel Varo
+
+
+
+1. ARCHIVOS NECESARIOS
+
+El programa «Conducción_Autonoma_UGV - Rafael Coronel Varo.py» carga el modelo YOLO26n-seg en formato NCNN desde una carpeta externa. Mantenga las
+dos carpetas siguientes al mismo nivel y conserve sus nombres.
+
+  Software_UGV - Rafael Coronel Varo
+  Entrenamiento_IA_UGV - Rafael Coronel Varo
+
+Dentro de la segunda, el programa utiliza esta ruta:
+
+  04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/
+  reajuste/weights/best_ncnn_model/
+
+Solo se necesitan tres archivos en esa ubicación: metadata.yaml, model.ncnn.param y model.ncnn.bin. No es necesario entrenar la red.
+
+Si existe la ruta modelos_podados/fuerte_ncnn_model junto al .py, tendrá prioridad, aunque esté incompleta. Para usar la poda fuerte de la entrega,
+compruebe que esa ruta alternativa no existe.
+
+
+
+2. EQUIPO Y CONFIGURACIÓN
+
+El proyecto se desarrolló en una Raspberry Pi 5 Model B con Raspberry Pi OS de 64 bits (Debian 13.7, Trixie) y Python 3.13.5. Las versiones indicadas
+corresponden al entorno de desarrollo. No se han determinado las mínimas compatibles.
+
+El UGV utiliza una cámara CSI con sensor Sony IMX219, un mando Xbox, cuatro motores de corriente continua controlados mediante un Motor Bonnet
+con PCA9685 por I²C y tres sensores ultrasónicos HC-SR04.
+
+  Sensor             TRIG    ECHO    (numeración BCM)
+  Izquierdo 135°       17      27
+  Frontal    90°       22      23
+  Derecho    45°       24      25
+
+Habilite I²C y compruebe que el usuario tiene acceso a la cámara, a los GPIO, al bus I²C y al mando. Linux debe reconocer el mando mediante joydev como
+/dev/input/js* con «Xbox» o «X-Box» en el nombre. La ventana de vídeo requiere una sesión gráfica y una versión de OpenCV con interfaz gráfica.
+
+
+
+3. DEPENDENCIAS
+
+
+Paquetes del sistema
+--------------------
+  python3-picamera2                 0.3.38-1
+  python3-libcamera y libcamera0.7  0.7.2+rpt20261009-1
+  python3-rpi-lgpio                 0.6-0~rpt1+trixie
+  python3-lgpio                     0.2.2-1~rpt1+trixie
+  NumPy                             2.2.4
+  PyYAML                            6.0.2
+  Pillow                            11.1.0
+
+El paquete python3-rpi-lgpio proporciona el módulo RPi.GPIO.
+
+
+Paquetes principales del entorno virtual
+-----------------------------------------
+Cree el entorno virtual con la opción --system-site-packages para que pueda acceder a los paquetes del sistema. Instale en él los siguientes
+paquetes y sus dependencias. El programa importa Ultralytics al arrancar, incluso cuando utiliza NCNN directamente.
+
+  ultralytics                       8.4.59
+  ultralytics-thop                  2.0.20
+  ncnn                              1.0.20261020
+  torch                             2.12.1+cpu
+  torchvision                       0.27.1+cpu
+  opencv-python                     4.13.0.92 (cv2 4.13.0)
+  scipy                             1.18.1
+  matplotlib                        3.11.2
+  Adafruit-Blinka                   10.1.0
+  Adafruit-Blinka-Raspberry-Pi-PWM  1.0.2
+  Adafruit-PlatformDetect           3.90.0
+  adafruit-circuitpython-motorkit   1.6.21
+  adafruit-circuitpython-motor      3.4.20
+  adafruit-circuitpython-pca9685    3.4.22
+  adafruit-circuitpython-busdevice  5.2.17
+  adafruit-circuitpython-typing     1.12.3
+
+Para instalar las versiones oficiales de la biblioteca de motores y del controlador PWM, active el entorno virtual recién creado y ejecute:
+
+  python3 -m pip install "adafruit-circuitpython-motor==3.4.20" "Adafruit-Blinka-Raspberry-Pi-PWM==1.0.2"
+
+Adafruit-Blinka-Raspberry-Pi-PWM permite importar PWMOut desde pwmio. El PCA9685 del Motor Bonnet genera las señales PWM de los motores.
+
+
+
+4. EJECUCIÓN Y CIERRE
+
+Deje libre la zona de maniobra, incluida la parte trasera. El UGV puede retroceder automáticamente al detectar un obstáculo y los tres sensores
+están orientados hacia delante. «SIN ECO» indica una lectura inválida y no garantiza que el camino esté despejado.
+
+Abra una terminal en la sesión gráfica, sitúese en la carpeta del .py y active el entorno virtual. Ejecute una sola instancia del programa.
+
+  python3 -u "Conducción_Autonoma_UGV - Rafael Coronel Varo.py"
+
+El UGV arranca en modo manual. Para cerrar el programa, pulse "Esc" o "q" en la ventana de vídeo o mantenga pulsado B durante 3 s.
+
+En modo autónomo, soltar RB no garantiza la parada inmediata. La orden anterior puede seguir activa. Tras 1,5 s continuos sin pulsar RB, el
+programa ordena la parada y vuelve al modo manual.
+
+
+
+

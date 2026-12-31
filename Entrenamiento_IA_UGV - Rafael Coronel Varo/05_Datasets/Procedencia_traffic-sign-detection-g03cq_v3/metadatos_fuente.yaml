@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 4
+names: ['Left', 'Right', 'Stop', 'Straight']
+
+roboflow:
+  workspace: trafficsigndetection-zqcgo
+  project: traffic-sign-detection-g03cq
+  version: 3
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/trafficsigndetection-zqcgo/traffic-sign-detection-g03cq/dataset/3

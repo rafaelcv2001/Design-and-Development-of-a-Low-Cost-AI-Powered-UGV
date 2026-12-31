@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 4
+names: ['Left', 'Right', 'Stop', 'Straight']
+
+roboflow:
+  workspace: kols-workspace-ogcki
+  project: basicdrivingdataset__rafacv
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/kols-workspace-ogcki/basicdrivingdataset__rafacv/dataset/1

@@ -1,0 +1,58 @@
+{
+  "variant": "media",
+  "ratio": 0.2,
+  "epochs": 20,
+  "batch": 4,
+  "device": "0",
+  "status": "error",
+  "original_val": {
+    "mask_map50": 0.9757215909090909,
+    "mask_map50_95": 0.8560125768507841,
+    "box_map50": 0.9757215909090909
+  },
+  "parameters_before": 3054420,
+  "layers": [
+    {
+      "layer": 1,
+      "channels_before": 32,
+      "channels_after": 26
+    },
+    {
+      "layer": 3,
+      "channels_before": 64,
+      "channels_after": 51
+    },
+    {
+      "layer": 5,
+      "channels_before": 128,
+      "channels_after": 102
+    },
+    {
+      "layer": 7,
+      "channels_before": 256,
+      "channels_after": 205
+    },
+    {
+      "layer": 17,
+      "channels_before": 64,
+      "channels_after": 51
+    },
+    {
+      "layer": 20,
+      "channels_before": 128,
+      "channels_after": 102
+    }
+  ],
+  "parameters_after": 2893926,
+  "parameter_reduction_pct": 5.25,
+  "pruned_val": {
+    "mask_map50": 0.9783333333333334,
+    "mask_map50_95": 0.8574423974995785,
+    "box_map50": 0.9783333333333334
+  },
+  "mask_map50_95_loss_points": -0.14,
+  "pruned_ncnn": "training/Listo-para-subir-a-Repositorio\\resultados_poda\\media_20261107_140441\\reajuste\\weights\\best_ncnn_model",
+  "original_ncnn_mb": 10.89,
+  "pruned_ncnn_mb": 10.25,
+  "error": "TypeError: model='training/Listo-para-subir-a-Repositorio\\modelo_original_ncnn' is not a supported model format. Ultralytics supports: ('PyTorch', 'TorchScript', 'ONNX', 'OpenVINO', 'TensorRT', 'CoreML', 'TensorFlow SavedModel', 'TensorFlow GraphDef', 'TensorFlow Lite', 'TensorFlow Edge TPU', 'TensorFlow.js', 'PaddlePaddle', 'MNN', 'NCNN', 'IMX', 'RKNN', 'ExecuTorch', 'Axelera AI', 'DEEPX', 'Qualcomm QNN')\nSee https://docs.ultralytics.com/modes/predict for help."
+}

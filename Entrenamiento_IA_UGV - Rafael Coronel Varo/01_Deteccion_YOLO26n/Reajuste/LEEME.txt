@@ -1,0 +1,16 @@
+REAJUSTE DEL DETECTOR YOLO26n
+
+Tras el primer entrenamiento de 79 épocas, se incorporaron 80 imágenes
+de las señales de giro, según el apartado 3.6.3 de la memoria.
+
+Los tres archivos PNG proceden de las ilustraciones 46 a 48 de la memoria.
+Muestran el lote de validación, la curva de precisión y recall (mAP@0,5
+de 0,913) y la matriz de confusión del reajuste.
+
+El script reajustar.py requiere una GPU con CUDA y la ruta al archivo
+data.yaml de BasicDrivingDataSet__RafaCV v3 mediante la opción --data.
+El máximo de entrenamiento se fijó en 80 épocas.
+
+La entrega no incluye el conjunto v3, los pesos reajustados ni el registro
+por época de esta segunda ejecución. Los resultados de la carpeta runs
+corresponden al entrenamiento inicial.

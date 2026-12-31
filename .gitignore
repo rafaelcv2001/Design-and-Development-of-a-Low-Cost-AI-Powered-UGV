@@ -1,0 +1,31 @@
+# Private documents, original tender, video and delivery archives
+*.[pP][dD][fF]
+!/Planos_UGV - Rafael Coronel Varo.pdf
+!/docs/Pliego_de_Condiciones.pdf
+*.[dD][oO][cC]*
+*.[oO][dD][tT]
+*.[tT][eE][xX]
+*.[zZ][iI][pP]
+*.7z
+*.rar
+*.tar
+*.gz
+*.[mM][pP]4
+*.mov
+*.mkv
+*.avi
+[Mm]emoria*
+*[Mm]emoria*.*
+!**/Reajuste/Ilustracion_4[678]_memoria.png
+/TFG_LISTO/
+.env
+.env.*
+*.pem
+*.key
+.venv/
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+Thumbs.db
+nuevas_ejecuciones/

@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 3
+names: ['Arrow to the left', 'Arrow to the right', 'Straight']
+
+roboflow:
+  workspace: kols-workspace-ogcki
+  project: 03-06
+  version: 2
+  license: MIT
+  url: https://universe.roboflow.com/kols-workspace-ogcki/03-06/dataset/2

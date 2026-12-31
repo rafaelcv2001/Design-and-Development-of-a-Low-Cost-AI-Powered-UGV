@@ -1,0 +1,22 @@
+description: Ultralytics YOLO26n-seg model trained on training/Listo-para-subir-a-Repositorio\data.yaml
+author: Ultralytics
+date: '2026-11-07T14:00:54.100135'
+version: 8.4.59
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: segment
+batch: 1
+imgsz:
+- 640
+- 640
+names:
+  0: Arrow to the left
+  1: Arrow to the right
+  2: STOP
+  3: Straight
+args:
+  batch: 1
+  half: false
+channels: 3
+end2end: false
