@@ -6,7 +6,7 @@
 
 ## Scope of reuse
 
-This repository accompanies a Mechanical Engineering final-year project. Its project files have no blanket licence. Each component retains its own notices and terms. For separate permission to reuse drawings, workbooks, documentation or footage, contact the [author](https://github.com/rafaelcv2001). The project author has confirmed permission to publish the recording and its edits. This permission does not grant others a general right to reuse the footage.
+This repository accompanies a Mechanical Engineering final-year project. The [software licence](../LICENSE.md) defines the AGPL-3.0 scope for the integrated software and its source. Independent engineering documents and datasets have separate terms. Each component retains its own notices and terms. For separate permission to reuse drawings, workbooks, documentation or footage, contact the [author](https://github.com/rafaelcv2001). The project author has confirmed permission to publish the recording and its edits. This permission does not grant others a general right to reuse the footage.
 
 ## Component register
 
@@ -39,7 +39,7 @@ The three pretrained checkpoint files identify Ultralytics 8.3.222 in their stor
 
 ### Alcance de la entrega
 
-Las licencias de los conjuntos de datos, bibliotecas y modelos se identifican por componente. Los conjuntos 03-06 v2 y v4 incluyen su aviso MIT. El conjunto de detección conserva la atribución CC BY 4.0. El autor ha confirmado el permiso de difusión del material audiovisual, incluidas las versiones editadas. Este permiso no concede una licencia general de reutilización de las grabaciones, los planos ni las mediciones.
+La [licencia del software](../LICENSE.md) cubre el programa de control, los scripts y las configuraciones que forman parte de la aplicación. Los datos, las bibliotecas y los modelos conservan sus propios avisos. Los conjuntos 03-06 v2 y v4 incluyen su aviso MIT. El conjunto de detección conserva la atribución CC BY 4.0. El autor ha confirmado el permiso de difusión del material audiovisual, incluidas las versiones editadas. Este permiso no concede una licencia general de reutilización de las grabaciones, los planos ni las mediciones.
 
 ### Publication notes
 
