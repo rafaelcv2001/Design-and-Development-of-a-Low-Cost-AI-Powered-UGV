@@ -1,20 +1,49 @@
-# Low-Cost AI-Powered UGV
+<h1 align="center">UGV de bajo coste con inteligencia artificial</h1>
 
-[English](README.md) · [Descargar vídeo (MP4)](https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4) · [Arquitectura](docs/architecture.md) · [Resultados](docs/results.md) · [Código de control](Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py) · [Puesta en marcha](docs/setup.md)
+<p align="center">El robot usa una Raspberry Pi 5 para interpretar las señales y decidir cuándo girar o detenerse.</p>
 
-Este vehículo de cuatro ruedas interpreta señales impresas en una Raspberry Pi 5 y avanza, gira o se detiene bajo la supervisión del operador. En [20 ensayos de giro](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/06_Resultados_experimentales/Mediciones%20GIRO.xlsx) alcanzó una media de **80,25° a la derecha y 71,06° a la izquierda** frente a los 90° de referencia.
+<p align="center">
+  <a href="README.md"><strong>English</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4">Descargar MP4</a> &nbsp;·&nbsp;
+  <a href="docs/architecture.md">Arquitectura</a> &nbsp;·&nbsp;
+  <a href="docs/results.md">Resultados</a> &nbsp;·&nbsp;
+  <a href="Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py">Código</a>
+</p>
 
-[![El UGV se acerca a la flecha de la derecha, se detiene, gira y vuelve a parar en un ensayo en interior.](docs/media/turn.gif)](https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4)
+<p align="center">
+  <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4"><img width="100%" src="docs/media/turn.gif" alt="Vista isométrica del conjunto junto al prototipo real, que detecta una flecha y gira hacia la derecha."></a>
+  <br>
+  <sub><a href="Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf">Planos</a> · Giro a la derecha (03:11) · <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4">Vídeo (03:36)</a></sub>
+</p>
 
-*Vista previa · 02:34–02:38. [Cómo se decide el giro](docs/demo.md) · [Descargar vídeo completo](https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4) (03:36, audio en español).*
+<div align="center">
 
-Desarrollé el prototipo como TFG de Ingeniería Mecánica en la Universidad de Cádiz. Integré cuatro motores de corriente continua, una cámara CSI y tres sensores ultrasónicos en un [chasis con soportes impresos en 3D](Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf). El control compensa las diferencias de velocidad de las ruedas en avance. Al girar por tiempo queda un error angular que puede obligar al operador a reorientar el vehículo para encarar la siguiente señal.
+| Hardware con IVA | Modelo NCNN | Ensayos de giro |
+| :---: | :---: | :---: |
+| [**569,20 €**](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) | [**9,94 MB**](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) | [**20**](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/06_Resultados_experimentales/Mediciones%20GIRO.xlsx) |
 
-| Resultado | Fuente |
-| --- | --- |
-| **569,20 €** de hardware del montaje final, IVA incluido | [Presupuesto, Hardware!K39](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) · excluye horas y piezas descartadas |
-| **9,94 MB** del grafo y los pesos NCNN instalados | [Modelo con poda fuerte](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) · [validación y límites](docs/results.md) |
+</div>
 
-La Raspberry Pi ejecuta [YOLO26n-seg](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) y utiliza por defecto los cuadros delimitadores. El vehículo carece de planificación de rutas y de realimentación angular. **Al soltar RB puede mantenerse la última orden hasta que transcurran 1,5 s.** Consulta la [guía de montaje y arranque](docs/setup.md) antes de alimentar la tracción.
+## ¿Cómo gira el robot con cuatro ruedas de orientación fija?
 
-[Pliego de condiciones](docs/Pliego_de_Condiciones.pdf) · [Entrenamiento y datos](docs/training.md) · [Licencias y créditos](docs/credits.md) · [Rafael Coronel Varo](https://github.com/rafaelcv2001)
+Diseñé el [chasis](Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf) con dos placas de PETG impresas en 3D. Cada rueda tiene su propio motorreductor. En el giro de la portada, las ruedas izquierdas impulsan el vehículo y las derechas quedan libres. El chasis gira mientras los neumáticos se deslizan lateralmente sobre el suelo.
+
+La pausa antes del giro es intencionada. Cuando **YOLO26n-seg** [detecta una flecha](docs/demo.md), el vehículo se detiene para confirmar su dirección en nuevas imágenes. Si la flecha apunta a la derecha, la Raspberry Pi [acciona los motores izquierdos](Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L907-L932) durante 0,75 s. Tres sensores ultrasónicos pueden interrumpir la maniobra y el operador puede retomar el control con un mando Xbox.
+
+## ¿Qué revelaron los ensayos?
+
+**Visión artificial.** Comparé [tres niveles de poda de canales](docs/results.md#pruning-trade-off). El modelo NCNN que utilicé en la Raspberry Pi ocupa **9,94 MB** frente a los 10,89 MB del modelo original.
+
+**Velocidad de las ruedas.** Con la misma orden de avance, los cuatro motores giraban a distintas velocidades. Medí la velocidad en vacío de cada rueda y tomé la más lenta como [referencia para ajustar las demás](Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L322-L355).
+
+**Ángulo de giro.** Realicé [diez ensayos por sentido](docs/results.md) con órdenes de 0,75 s. El vehículo giró de media **9,19° más a la derecha** que a la izquierda. Como el sistema no mide la orientación final, puede ser necesario corregir la trayectoria para que la cámara capte la siguiente señal.
+
+## Explora el proyecto
+
+- [Montaje y puesta en marcha](docs/setup.md) · [Pliego de condiciones](docs/Pliego_de_Condiciones.pdf) · [Presupuesto desglosado](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx)
+- [Entrenamiento y datos](docs/training.md) · [Modelo desplegado](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model)
+- [Control y vuelta a manual](docs/architecture.md) · [Licencias y créditos](docs/credits.md)
+
+Antes de alimentar los motores, consulta las [instrucciones de uso](docs/setup.md). Al soltar RB puede mantenerse la última orden durante los 1,5 s de retorno a manual.
+
+**[Rafael Coronel Varo](https://github.com/rafaelcv2001)** · Trabajo de Fin de Grado en Ingeniería Mecánica · Universidad de Cádiz
