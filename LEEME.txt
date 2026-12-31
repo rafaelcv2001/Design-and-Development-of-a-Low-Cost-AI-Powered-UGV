@@ -1,24 +1,21 @@
 DISEÑO Y DESARROLLO DE UN VEHÍCULO TERRESTRE NO TRIPULADO (UGV)
 DE BAJO COSTE CON TECNOLOGÍAS DE INTELIGENCIA ARTIFICIAL OPEN SOURCE
 
-Rafael Coronel Varo
-Grado en Ingeniería Mecánica
-Universidad de Cádiz
+Rafael Coronel Varo · Ingeniería Mecánica · Universidad de Cádiz
+https://github.com/rafaelcv2001
 
-IMPORTANTE: La entrega se realizó eliminando parte de los archivos de los datasets. 
-Todos los archivos que pertenecían a la entrega completa de este TFG (incluidos los datasets) se encuentran 
-en el repositorio de GitHub con enlace: "https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV "
+Empiece por README.es.md o README.md. El vídeo completo se descarga desde la
+versión v1.0.0 del repositorio. La vista previa se encuentra en docs/media.
 
+Conserve juntas las carpetas Software_UGV - Rafael Coronel Varo y
+Entrenamiento_IA_UGV - Rafael Coronel Varo. Para conducir, lea Requisitos_UGV.txt
+y docs/setup.md. El modelo NCNN de poda fuerte está en 04_Poda_estructurada.
+El arranque no requiere repetir el entrenamiento.
 
+Los planos y el presupuesto están en la raíz. El pliego está en docs.
+Los libros de ensayos están en 06_Resultados_experimentales. Consulte
+docs/results.md para interpretar las mediciones y docs/training.md para
+conocer los conjuntos disponibles. No se incluyen los datos v3 del reajuste
+del detector, sus pesos reajustados ni el CSV de esa ejecución.
 
-Junto a la memoria, los planos, el presupuesto y el vídeo de demostración se incluyen dos carpetas.
-
-Software_UGV - Rafael Coronel Varo
-Contiene el programa de control del vehículo. El archivo Requisitos_UGV.txt explica cómo preparar la Raspberry Pi 5 y ejecutar el programa.
-
-Entrenamiento_IA_UGV - Rafael Coronel Varo
-Contiene las imágenes, los programas de entrenamiento, los modelos y los resultados de los ensayos. El archivo LEEME.txt de esta carpeta indica
-dónde consultar los resultados del apartado 3.6.3 de la memoria.
-
-El UGV utiliza el modelo de segmentación con poda fuerte. Para ejecutarlo, conserve los nombres de ambas carpetas y
-manténgalas en el mismo directorio. En Windows se recomienda extraer el ZIP en una ruta corta, por ejemplo C:\TFG.
+Las condiciones de uso y la procedencia se detallan en docs/credits.md.
