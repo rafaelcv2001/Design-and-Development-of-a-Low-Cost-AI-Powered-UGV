@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Guía original en español](../Software_UGV%20-%20Rafael%20Coronel%20Varo/Requisitos_UGV.txt) · [Assembly drawings](../Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf) · [Specifications](Pliego_de_Condiciones.pdf) · [Budget](../Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx)
 
+[Design comparison and prototype](mechanics.md) · [Índice de planos y mediciones](tribunal.md)
+
 ### Mechanical and electrical layout
 
 The final chassis uses two printed PETG plates joined by spacers. The lower plate supports the four fixed-axis geared motors. The camera must see past the sensor brackets. The centre sensor faces forward and the two side sensors point 45° to either side. Look at drawing numbers 1–3 for the assembly, 4–5 for the side mounts, 6–7 for the plates and 8 for the earlier configuration. The PDF page order differs from the drawing numbers.

@@ -4,7 +4,11 @@
 
 **Rafael Coronel Varo** · [GitHub](https://github.com/rafaelcv2001) · Mechanical Engineering, Universidad de Cádiz. The project covers mechanical design, electromechanical integration, vision experiments and vehicle testing. Drawing title blocks retain the academic review credit.
 
-No repository-wide licence has been added. The following notices apply to their respective components.
+## Scope of reuse
+
+This repository accompanies a Mechanical Engineering final-year project. Its project files have no blanket licence. Each component retains its own notices and terms. For separate permission to reuse drawings, workbooks, documentation or footage, contact the [author](https://github.com/rafaelcv2001). Video permission for this private review does not cover public redistribution.
+
+## Component register
 
 | Component | Origin and terms recorded in the delivery |
 | --- | --- |
@@ -16,8 +20,19 @@ No repository-wide licence has been added. The following notices apply to their 
 
 The [setup notes](../Software_UGV%20-%20Rafael%20Coronel%20Varo/Requisitos_UGV.txt) list additional dependencies installed on the vehicle. Their packages are not bundled. The project drawings, workbooks, recording and documentation carry no additional blanket permission for reuse here.
 
+## Source and notices
+
+- **Detection data.** The source and project links above identify the exported datasets. Retain the source attribution, [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/) and a record of changes with copies. See [the project export](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/05_Datasets/BasicDrivingDataSet__RafaCV.v1i.yolo26/README.dataset.txt) and [the source record](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/05_Datasets/Procedencia_traffic-sign-detection-g03cq_v3/README.dataset.txt).
+- **Segmentation data.** [v2](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/05_Datasets/03-06.v2i.yolo26/README.dataset.txt) and [v4](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/05_Datasets/03-06.v4-final.yolo26/README.dataset.txt) identify [MIT](https://opensource.org/license/mit). The exports contain a licence label and a project link. Confirm the original copyright notices before redistributing them. MIT notices for Torch-Pruning and Adafruit refer to those packages only.
+- **Models and code.** The [Ultralytics terms](https://www.ultralytics.com/license), [bundled AGPL text](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/Licencias/Ultralytics_8.4.59_AGPL-3.0.txt) and the relevant source govern reuse of the YOLO components. The project includes the [training scripts](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/03_Segmentacion_con_STOP), [exporter](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/03_Segmentacion_con_STOP/exportar_ncnn.py), [pruning procedure](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/probar_poda.py), [controller](../Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py) and [experiment inventory](training.md). The detector fine-tuning archive is incomplete. Check the terms and corresponding source requirements for any distribution of the combined software and weights.
+
+### Alcance de la entrega
+
+Las licencias de los conjuntos de datos, bibliotecas y modelos se identifican por componente. Esta entrega privada permite consultar el proyecto para su evaluación. Antes de difundirlo hay que verificar los avisos originales de los conjuntos MIT, las condiciones aplicables al software integrado y a los pesos, y la autorización pública de la imagen, la voz y las grabaciones. La autoría académica y los créditos se mantienen.
+
 ### Publication notes
 
 - The Python sources, dataset images and labels, training plots, CSV measurements, licences and NCNN `.bin` and `.param` files retain their source bytes.
 - The copied spreadsheets omit local paths and shopping tracking parameters. Worksheet data, formulas, cached results and charts remain unchanged. The training YAML and JSON files use anonymised path prefixes. In the nine PyTorch archives only historical path strings and their archive checksums changed. The stored tensor files are byte-identical.
-- The specification copy has a redacted cover and no document metadata or annotations. The published recording retains all frames and the original audio, with private desktop areas obscured. The animated excerpt and [social preview](media/social.png) use footage of the prototype. The [turn plot](media/turns.svg) is derived from the [workbook](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/06_Resultados_experimentales/Mediciones%20GIRO.xlsx).
+- The specification copy has a redacted cover and no document metadata or annotations. The full recording retains all frames and the original audio, with private desktop areas obscured. The animated excerpt and [social preview](media/social.png) use footage of the prototype. The [turn plot](media/turns.svg) is derived from the [workbook](../Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/06_Resultados_experimentales/Mediciones%20GIRO.xlsx).
+- The [38-second edit](https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.1.0/UGV-38s.mp4) uses footage from the redacted recording and a view from drawing 1. The [design comparison](mechanics.md) uses drawings 8 and 1 and a cropped frame from the same recording.

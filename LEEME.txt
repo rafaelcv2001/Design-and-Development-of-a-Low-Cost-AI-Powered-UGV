@@ -4,8 +4,13 @@ DE BAJO COSTE CON TECNOLOGÍAS DE INTELIGENCIA ARTIFICIAL OPEN SOURCE
 Rafael Coronel Varo · Ingeniería Mecánica · Universidad de Cádiz
 https://github.com/rafaelcv2001
 
-Empiece por README.es.md o README.md. El vídeo completo se descarga desde la
-versión v1.0.0 del repositorio. La vista previa se encuentra en docs/media.
+Para consultar el TFG, abra README.es.md o docs/tribunal.md. La guía
+indica la página de cada plano, las celdas de los ensayos y las líneas
+del programa que ejecutan cada maniobra. README.md está en inglés.
+
+En Releases, v1.1.0 contiene el resumen de 38 s con rótulos en inglés.
+El vídeo íntegro en español está en v1.0.0. Ambos se enlazan desde
+las dos portadas. Los tiempos se comparan en docs/demo.md.
 
 Conserve juntas las carpetas Software_UGV - Rafael Coronel Varo y
 Entrenamiento_IA_UGV - Rafael Coronel Varo. Para conducir, lea Requisitos_UGV.txt

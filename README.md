@@ -1,19 +1,13 @@
 <h1 align="center">Low-Cost AI-Powered UGV</h1>
 
-<p align="center">This four-wheel robot uses a Raspberry Pi 5 to read printed signs and decide when to turn or stop.</p>
+<p align="center">A Raspberry Pi 5 reads printed arrows and STOP signs to guide this four-wheel robot.</p>
+
+<p align="center"><a href="README.es.md"><strong>Español</strong></a> · <a href="docs/tribunal.md">Guía del TFG</a> · <a href="docs/mechanics.md">Design</a> · <a href="docs/architecture.md">Control</a> · <a href="docs/results.md">Results</a> · <a href="Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py">Code</a></p>
 
 <p align="center">
-  <a href="README.es.md"><strong>Español</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4">Download MP4</a> &nbsp;·&nbsp;
-  <a href="docs/architecture.md">Architecture</a> &nbsp;·&nbsp;
-  <a href="docs/results.md">Results</a> &nbsp;·&nbsp;
-  <a href="Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py">Code</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4"><img width="100%" src="docs/media/turn.gif" alt="The CAD assembly alongside the working prototype as it responds to a right arrow and turns on the test floor."></a>
+  <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.1.0/UGV-38s.mp4"><img width="100%" src="docs/media/turn.gif" alt="The CAD assembly alongside the working prototype as it responds to a right arrow and turns on the test floor."></a>
   <br>
-  <sub><a href="Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf">CAD drawing</a> · Right turn (03:11) · <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4">Full demo (03:36, ES)</a></sub>
+  <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.1.0/UGV-38s.mp4"><strong>Download highlights · 38 s · EN</strong></a> &nbsp;·&nbsp; <a href="https://github.com/rafaelcv2001/Design-and-Development-of-a-Low-Cost-AI-Powered-UGV/releases/download/v1.0.0/UGV-demo.mp4">Full recording · 3 min 36 s · ES</a>
 </p>
 
 <div align="center">
@@ -24,26 +18,24 @@
 
 </div>
 
-## How does the robot steer with four fixed wheels?
+## From drawing to prototype
 
-I designed the [chassis](Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf) around two 3D-printed PETG plates. Each wheel has its own geared motor. In the right turn above, the left wheels drive forward while the right wheels coast, letting the chassis pivot as the tyres slip sideways.
+I designed a [two-deck PETG chassis](docs/mechanics.md) with a geared motor at each wheel. The final build carries the control electronics on the upper deck and three ultrasonic sensors facing forwards and to either side. The [assembly drawing](Planos_UGV%20-%20Rafael%20Coronel%20Varo.pdf) shows how they fit within a width of 156.85 mm.
 
-The pause before the turn is deliberate. Once **YOLO26n-seg** [detects an arrow](docs/demo.md), the robot stops to confirm its direction in fresh camera frames. For a right arrow, the Raspberry Pi then [drives the left motors](Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L907-L932) for 0.75 s. Three ultrasonic sensors can interrupt the turn, and the operator can take back control with an Xbox controller.
+## Why does the robot pause before turning?
 
-## What did the tests reveal?
+At [03:11 in the recording](docs/demo.md), the robot pauses in front of a right arrow. The controller checks that **YOLO26n-seg** still detects it in fresh frames. It then [drives the left wheels](Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L907-L932) for 0.75 s while the right wheels coast. An operator supervises the run with an Xbox controller.
 
-**Onboard vision.** I compared [three levels of channel pruning](docs/results.md#pruning-trade-off). The NCNN model I deployed on the Pi takes up **9.94 MB**, down from 10.89 MB for the original export.
+## What the tests revealed
 
-**Wheel speed.** The four motors ran at different speeds under the same command. I measured each wheel’s free-running speed and used the slowest as the [reference for forward drive](Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L322-L355).
+- **Drive.** I measured the free-running speed of each wheel and used the slowest as the [reference for forward drive](Software_UGV%20-%20Rafael%20Coronel%20Varo/Conducci%C3%B3n_Autonoma_UGV%20-%20Rafael%20Coronel%20Varo.py#L322-L355) to compensate for differences between the four motors.
+- **Vision.** I compared [three levels of channel pruning](docs/results.md#pruning-trade-off). The NCNN export shrank from 10.89 to **9.94 MB**. The controller uses bounding boxes by default.
+- **Steering.** Across [ten trials in each direction](docs/results.md), the mean turn angle was **9.19° greater to the right**. If the next sign falls outside the camera view, the operator can realign the robot manually.
 
-**Steering.** I ran [ten trials in each direction](docs/results.md) using the same 0.75 s command. The mean turn angle was **9.19° greater to the right** than to the left. With no heading feedback, the operator may need to realign the robot to bring the next sign into view.
+## Project files
 
-## Explore the build
+[Hardware and setup](docs/setup.md) · [Specifications](docs/Pliego_de_Condiciones.pdf) · [Budget](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx) · [Training](docs/training.md) · [NCNN model](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model) · [Licences](docs/credits.md)
 
-- [Hardware and start-up](docs/setup.md) · [Specifications](docs/Pliego_de_Condiciones.pdf) · [Itemised budget](Mediciones_y_Presupuesto_UGV%20-%20Rafael%20Coronel%20Varo.xlsx)
-- [Training and datasets](docs/training.md) · [Deployed model](Entrenamiento_IA_UGV%20-%20Rafael%20Coronel%20Varo/04_Poda_estructurada/resultados_poda/fuerte_20261107_141350/reajuste/weights/best_ncnn_model)
-- [Control and manual override](docs/architecture.md) · [Licences and credits](docs/credits.md)
-
-Read the [operating instructions](docs/setup.md) before powering the motors. Releasing RB can leave the last command active during the 1.5 s return to manual mode.
+Read the [manual override instructions](docs/architecture.md) before powering the motors. Releasing RB can leave the last command active for up to 1.5 s.
 
 **[Rafael Coronel Varo](https://github.com/rafaelcv2001)** · Mechanical Engineering final-year project · Universidad de Cádiz
